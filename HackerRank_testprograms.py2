@@ -1,0 +1,26 @@
+class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    def average(self):
+        return sum(self.marks) / len(self.marks)
+
+    def result(self):
+        if self.average() >= 40:
+            return "Pass"
+        else:
+            return "Fail"
+
+
+n = int(input())
+
+for i in range(n):
+    data = input().split()
+
+    name = data[0]
+    marks = list(map(int, data[1:]))
+
+    student = Student(name, marks)
+
+    print(name, f"{student.average():.2f}", student.result())
