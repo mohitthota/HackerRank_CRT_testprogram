@@ -1,0 +1,59 @@
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+
+class Rectangle(Shape):
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+
+
+class Triangle(Shape):
+    def __init__(self, base, height):
+        self.base = base
+        self.height = height
+
+    def area(self):
+        return self.base * self.height / 2
+
+
+n = int(input())
+total = 0
+
+for _ in range(n):
+    data = input().split()
+    name = data[0]
+
+    if name == "Rectangle":
+        shape = Rectangle(int(data[1]), int(data[2]))
+    elif name == "Square":
+        shape = Square(int(data[1]))
+    elif name == "Triangle":
+        shape = Triangle(int(data[1]), int(data[2]))
+
+    result = shape.area()
+    total += result
+
+    print(f"{name} {result:.1f}")
+
+print(f"Total: {total:.1f}")
+
+try:
+    Shape()
+except TypeError:
+    print("Shape is abstract")
