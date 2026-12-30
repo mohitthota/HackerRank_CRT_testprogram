@@ -1,0 +1,28 @@
+n = int(input())
+
+file = open("notes.txt" , "w")
+
+for i in range(n):
+    line = input()
+    file.write(line + "\n")
+    
+file.close()
+file = open("notes.txt", "r")    
+
+lines = file.readlines()
+
+file.close()
+
+total_lines = len(lines)
+
+words_count = 0
+characters_count = 0
+
+for line in lines:
+    words = line.split()
+    words_count += len(words)
+    characters_count += len(line.strip("\n"))
+    
+print("Lines:", total_lines)    
+print("Words:", words_count)
+print("Characters:", characters_count)
